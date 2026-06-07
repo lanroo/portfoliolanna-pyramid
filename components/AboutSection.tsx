@@ -2,17 +2,21 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, FileText, X } from 'lucide-react';
-import Script from 'next/script'; 
+import { ArrowUpRight, FileText, Sparkles, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { SectionShell } from './ui/section-shell';
+import { SurfaceCard } from './ui/surface-card';
 
-const fadeIn = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 },
-};
+const focusAreas = [
+  'Experiências web modernas com personalidade visual',
+  'Backends, autenticação, bancos relacionais e integrações',
+  'Automação, ferramentas úteis e fluxos apoiados por IA',
+  'Projetos pensados para crescer além da interface',
+];
 
-export default function App() {
+export default function AboutSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { t } = useTranslation();
 
   const resumePortuguese = process.env.NEXT_PUBLIC_RESUME_PT;
   const resumeEnglish = process.env.NEXT_PUBLIC_RESUME_EN;
@@ -20,188 +24,137 @@ export default function App() {
   const toggleModal = () => setIsModalOpen((prev) => !prev);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
-      {/* Google Analytics */}
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}`}
-        strategy="afterInteractive"
-      />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}');
-        `}
-      </Script>
-
-      <section className="container mx-auto px-4 py-16 max-w-6xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Profile Section */}
+    <section className="bg-zinc-950 py-20">
+      <SectionShell>
+        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
           <motion.div
-            className="lg:col-span-4 lg:order-2 order-1 flex flex-col items-center space-y-6"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
           >
-            <div className="relative group">
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full opacity-75 group-hover:opacity-100 blur transition duration-1000 group-hover:duration-200"></div>
-              <div className="relative">
-                <img
-                  src="https://res.cloudinary.com/dgmhjjizh/image/upload/v1733874841/mfafmshl6kl3kp1rqilb.png"
-                  alt="Ylanna Almeida"
-                  className="w-48 h-48 object-cover rounded-full shadow-lg lg:order-1 order-2"
-                />
+            <SurfaceCard variant="editorial" className="p-8 backdrop-blur md:p-10">
+              <p className="type-eyebrow mb-3 tracking-[0.28em]">Sobre mim</p>
+              <h2 className="mb-6 text-3xl font-semibold tracking-[-0.03em] text-white md:text-4xl">{t('about.role')}</h2>
+              <p className="type-body-lg mb-6">{t('about.summary')}</p>
+              <p className="type-body mb-6">{t('about.journey')}</p>
+              <p className="type-body">{t('about.closing')}</p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <button
+                  onClick={toggleModal}
+                  className="inline-flex items-center gap-2 rounded-full border border-white bg-white px-5 py-3 text-sm font-medium text-black transition-colors hover:bg-zinc-200"
+                >
+                  <FileText className="h-4 w-4" />
+                  Currículo
+                </button>
+                <a
+                  href="https://github.com/lanroo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.08]"
+                >
+                  GitHub
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
               </div>
-            </div>
+            </SurfaceCard>
+          </motion.div>
 
-            <button
-              onClick={toggleModal}
-              className="w-full px-6 py-3 bg-black text-white rounded-lg shadow-lg hover:bg-gray-800 hover:shadow-md transition-all duration-200 flex items-center justify-center gap-2 font-medium"
+          <div className="grid gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: 0.08 }}
+              className="p-8 md:p-10"
             >
-              <FileText className="w-5 h-5" />
-              Ver CV
-            </button>
-
-            <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Interesses</h3>
-              <div className="flex flex-wrap gap-3">
-                {[
-                  { name: 'Filmes Sci-fi', color: 'hover:bg-pink-200' },
-                  { name: 'Tecnologia', color: 'hover:bg-blue-200' },
-                  { name: 'Inteligência Artificial', color: 'hover:bg-green-200' },
-                  { name: 'Games', color: 'hover:bg-yellow-200' },
-                  { name: 'Inovação', color: 'hover:bg-purple-200' },
-                  { name: 'Pets', color: 'hover:bg-orange-200' },
-                  { name: 'Leitura', color: 'hover:bg-teal-200' },
-                  { name: 'Música', color: 'hover:bg-red-200' },
-                ].map((interest) => (
-                  <div
-                    key={interest.name}
-                    className={`group px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-sm font-medium cursor-pointer transition-all duration-200 shadow-sm ${interest.color}`}
-                    title={interest.name}
-                  >
-                    {interest.name}
+              <SurfaceCard variant="panel" className="p-8 md:p-10">
+                <div className="mb-5 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-zinc-200">
+                    <Sparkles className="h-4 w-4" />
                   </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Content Section */}
-          <motion.div
-            className="lg:col-span-8 lg:order-1 order-2 space-y-8 text-center lg:text-left"
-            {...fadeIn}
-          >
-            <div className="space-y-6">
-              <h1 className="text-4xl font-bold text-gray-900">
-                Ylanna Almeida
-                <span className="block text-xl font-normal text-gray-600 mt-2">
-                  Engenheira de Software | Desenvolvedora Web
-                </span>
-              </h1>
-
-              <div className="prose prose-lg text-gray-600 max-w-none space-y-6 text-justify">
-                <p className="lead text-lg">
-                  Com 3 anos de experiência em desenvolvimento, utilizo minha criatividade e expertise técnica para criar soluções inovadoras que simplificam e resolvem desafios do dia a dia.
-                </p>
-
-                <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-200 transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
-                  <h3 className="text-xl font-semibold text-gray-900 mb-4 border-b pb-2 border-gray-200">
-                    Atualmente
-                  </h3>
-                  <ul className="space-y-3 text-gray-600">
-                    <li className="flex items-center gap-2">
-                      <span className="text-lg">🎓</span>
-                      <span className="hover:text-blue-600 transition-colors">
-                        Pós-graduação em Desenvolvimento Fullstack na PUC
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="text-lg">💻</span>
-                      <span className="hover:text-blue-600 transition-colors">
-                        Desenvolvendo projeto solidário para o Hemocentro Ceará
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="text-lg">🚀</span>
-                      <span className="hover:text-blue-600 transition-colors">
-                        Construindo plataforma Fullstack para recrutamento
-                      </span>
-                    </li>
-                  </ul>
+                  <h3 className="text-xl font-semibold text-white">Meu foco hoje</h3>
                 </div>
-                <p>
-                  Minha jornada na tecnologia começou através da inspiração dos meus irmãos, que
-                  me apresentaram ao fascinante mundo da computação. Foi a partir dessas primeiras
-                  experiências que descobri o encanto de transformar ideias em soluções criativas
-                  e práticas. Adoro o desafio de combinar lógica e imaginação para construir algo
-                  que realmente tenha impacto e faça a diferença.
-                </p>
-                <p>
-                  Estou muito feliz que você tenha passado por aqui! Sinta-se à vontade para
-                  explorar meu portfólio e, se quiser trocar ideias ou falar sobre projetos, será
-                  um prazer conversar com você.
-                </p>
-
-                <div className="flex gap-4 mt-6 justify-center lg:justify-start">
-                  <a
-                    href="#"
-                    className="text-gray-600 hover:text-blue-600 transition-colors"
-                  >
-                    <Github className="w-6 h-6" />
-                  </a>
-                  <a
-                    href="#"
-                    className="text-gray-600 hover:text-blue-600 transition-colors"
-                  >
-                    <Linkedin className="w-6 h-6" />
-                  </a>
-                  <a
-                    href="#"
-                    className="text-gray-600 hover:text-blue-600 transition-colors"
-                  >
-                    <Mail className="w-6 h-6" />
-                  </a>
+                <div className="grid gap-3">
+                  {focusAreas.map((item, index) => (
+                    <motion.div
+                      key={item}
+                      initial={{ opacity: 0, x: -12 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.06 }}
+                      className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 text-sm leading-7 text-zinc-300"
+                    >
+                      {item}
+                    </motion.div>
+                  ))}
                 </div>
-              </div>
-            </div>
-          </motion.div>
+              </SurfaceCard>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: 0.12 }}
+              className="p-8 md:p-10"
+            >
+              <SurfaceCard variant="editorial" className="bg-gradient-to-br from-zinc-900 to-black p-8 md:p-10">
+                <p className="type-eyebrow mb-3 tracking-[0.28em]">Atualmente</p>
+                <div className="space-y-4">
+                  {(t('about.currentProjects', { returnObjects: true }) as Array<{
+                    icon: string;
+                    description: string;
+                  }>).map((item) => (
+                    <div
+                      key={item.description}
+                      className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                    >
+                      <span className="text-2xl">{item.icon}</span>
+                      <p className="leading-7 text-zinc-300">{item.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </SurfaceCard>
+            </motion.div>
+          </div>
         </div>
-      </section>
+      </SectionShell>
 
-      {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-          <div className="bg-white rounded-lg shadow-lg w-96 p-6 relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+          <div className="relative w-[92%] max-w-md rounded-[2rem] border border-white/10 bg-zinc-950 p-6 shadow-2xl">
             <button
               onClick={toggleModal}
-              className="absolute top-3 right-3 text-gray-500 hover:text-gray-800"
+              className="absolute right-4 top-4 rounded-full border border-white/10 p-2 text-zinc-400 transition-colors hover:text-white"
             >
-              <X className="w-5 h-5" />
+              <X className="h-4 w-4" />
             </button>
-            <h3 className="text-lg font-medium text-gray-900 mb-4">Selecione o formato:</h3>
-            <div className="flex flex-col gap-4">
+            <h3 className="mb-2 text-xl font-semibold text-white">Escolha o formato</h3>
+            <p className="mb-6 text-sm leading-6 text-zinc-400">
+              Abra a versão do currículo que fizer mais sentido para o contexto.
+            </p>
+            <div className="grid gap-3">
               <a
                 href={resumePortuguese}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 bg-black text-white rounded-lg shadow-md hover:bg-gray-800 text-center transition-all duration-200"
+                className="rounded-2xl border border-white bg-white px-4 py-3 text-center text-sm font-medium text-black transition-colors hover:bg-zinc-200"
               >
-                Baixar CV (Português)
+                Currículo em Português
               </a>
               <a
                 href={resumeEnglish}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 bg-black text-white rounded-lg shadow-md hover:bg-gray-800 text-center transition-all duration-200"
+                className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-white/[0.08]"
               >
-                Download CV (English)
+                Resume in English
               </a>
             </div>
           </div>
         </div>
       )}
-    </div>
+    </section>
   );
 }
