@@ -1,12 +1,12 @@
 {
     "hero": {
-      "role": "Web Developer",
-      "description": "Graduated in Software Engineering and currently pursuing a postgraduate degree at PUC, I believe in the power of technology to transform simple ideas into incredible tools."
+      "role": "Fullstack Developer",
+      "description": "Graduated in Software Engineering, with experience across frontend, backend, automation and digital products, I enjoy turning ambitious ideas into elegant experiences and systems that actually work."
     },
     "about": {
       "title": "Ylanna Almeida",
-      "role": "Software Engineer | Web Developer",
-      "summary": "With 3 years of development experience, I use my creativity and technical expertise to create innovative solutions that simplify and solve everyday challenges.",
+      "role": "Software Engineer | Fullstack Developer",
+      "summary": "Today I build products with a strong balance of user experience, business logic and end-to-end delivery. My work spans modern interfaces, APIs, databases, automation and cross-layer product thinking.",
       "currentProjectsTitle": "Currently",
       "currentProjects": [
         {
@@ -15,15 +15,15 @@
         },
         {
           "icon": "💻",
-          "description": "Developing a solidarity project for Hemocentro Ceará"
+          "description": "Building solutions with real-world impact and a stronger product mindset"
         },
         {
           "icon": "🚀",
-          "description": "Building a Fullstack platform for recruitment"
+          "description": "Expanding my portfolio with fullstack, automation, AI and cross-platform work"
         }
       ],
-      "journey": "My journey in technology began with inspiration from my brothers, who introduced me to the fascinating world of computing. From those early experiences, I discovered the charm of turning ideas into creative and practical solutions. I love the challenge of combining logic and imagination to build something that truly makes an impact and a difference.",
-      "closing": "I am very happy that you stopped by! Feel free to explore my portfolio, and if you'd like to exchange ideas or talk about projects, it will be a pleasure to chat with you.",
+      "journey": "My path in tech started with curiosity and became a way to build meaningful things. What drives me now is combining visual sensitivity with technical depth to create products that feel polished, useful and sustainable over time.",
+      "closing": "This portfolio is evolving with me. If you are looking for someone who moves comfortably between interface, backend, structure and creativity, I would love to talk.",
       "interestsTitle": "Interests",
       "interests": [
         "Sci-fi movies",

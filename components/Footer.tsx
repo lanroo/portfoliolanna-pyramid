@@ -9,8 +9,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-black border-t border-zinc-800">
-      <div className="container max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <footer className="border-t border-white/10 bg-black">
+      <div className="mx-auto w-full max-w-[1440px] px-3 py-12 lg:px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -20,7 +20,7 @@ export default function Footer() {
           >
             <h3 className="text-sm font-semibold text-white uppercase tracking-wider">Contato</h3>
             <div className="flex flex-col space-y-2">
-              <Button variant="ghost" size="sm" className="justify-start w-fit text-zinc-400 hover:text-white hover:bg-zinc-800" asChild>
+              <Button variant="ghost" size="sm" className="justify-start w-fit text-zinc-400 hover:text-white hover:bg-zinc-900" asChild>
                 <a href="mailto:yladacz@gmail.com">
                   <HiOutlineMail className="mr-2 h-4 w-4" />
                   yladacz@gmail.com
@@ -55,7 +55,7 @@ export default function Footer() {
                 className="flex items-center text-zinc-400 hover:text-white transition-colors"
               >
                 <AiOutlineTwitter className="mr-2 h-4 w-4" />
-                Twitter
+                Twitter / X
               </a>
               <a 
                 href="https://www.linkedin.com/in/yladacs/" 
@@ -77,9 +77,9 @@ export default function Footer() {
             transition={{ delay: 0.2 }}
             className="space-y-4"
           >
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider">Local</h3>
+            <h3 className="text-sm font-semibold text-white uppercase tracking-wider">Posicionamento</h3>
             <p className="text-zinc-400">
-              Brazil
+              Fullstack developer com foco em produtos visuais, sistemas reais e experiências que unem design, backend e automação.
             </p>
           </motion.div>
         </div>

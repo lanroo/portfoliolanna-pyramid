@@ -1,12 +1,12 @@
 {
     "hero": {
-      "role": "Desenvolvedora Web",
-      "description": "Formada em Engenharia de Software e cursando pós-graduação na PUC, acredito no poder da tecnologia para transformar ideias simples em ferramentas incríveis."
+      "role": "Desenvolvedora Fullstack",
+      "description": "Formada em Engenharia de Software, com experiência em frontend, backend, automação e produtos digitais, gosto de transformar ideias ambiciosas em experiências elegantes e sistemas que realmente funcionam."
     },
     "about": {
       "title": "Ylanna Almeida",
-      "role": "Engenheira de Software | Desenvolvedora Web",
-      "summary": "Com 3 anos de experiência em desenvolvimento, utilizo minha criatividade e expertise técnica para criar soluções inovadoras que simplificam e resolvem desafios do dia a dia.",
+      "role": "Engenheira de Software | Desenvolvedora Fullstack",
+      "summary": "Hoje atuo construindo produtos com foco em experiência, lógica de negócio e entrega completa. Meu trabalho passa por interfaces modernas, APIs, bancos de dados, automação e integração entre diferentes camadas do sistema.",
       "currentProjectsTitle": "Atualmente",
       "currentProjects": [
         {
@@ -15,15 +15,15 @@
         },
         {
           "icon": "💻",
-          "description": "Desenvolvendo projeto solidário para o Hemocentro Ceará"
+          "description": "Desenvolvendo soluções com impacto real e foco em produto, operação e experiência"
         },
         {
           "icon": "🚀",
-          "description": "Construindo plataforma Fullstack para recrutamento"
+          "description": "Expandindo portfólio com projetos fullstack, automação, IA e experiências cross-platform"
         }
       ],
-      "journey": "Minha jornada na tecnologia começou através da inspiração dos meus irmãos, que me apresentaram ao fascinante mundo da computação. Foi a partir dessas primeiras experiências que descobri o encanto de transformar ideias em soluções criativas e práticas. Adoro o desafio de combinar lógica e imaginação para construir algo que realmente tenha impacto e faça a diferença.",
-      "closing": "Estou muito feliz que você tenha passado por aqui! Sinta-se à vontade para explorar meu portfólio e, se quiser trocar ideias ou falar sobre projetos, será um prazer conversar com você.",
+      "journey": "Minha jornada na tecnologia começou com curiosidade e acabou virando uma forma de construir coisas com propósito. O que mais me move hoje é combinar sensibilidade visual com profundidade técnica para criar produtos que sejam bonitos, úteis e sustentáveis no longo prazo.",
+      "closing": "Este portfólio está evoluindo junto comigo. Se você procura alguém que transita bem entre interface, backend, estrutura e criatividade, vai ser um prazer conversar.",
       "interestsTitle": "Interesses",
       "interests": [
         "Filmes Sci-fi",

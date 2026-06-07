@@ -31,11 +31,11 @@ export default function LanguageSwitcher() {
     <div ref={switcherRef} className="fixed top-4 right-8 z-50">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative z-50 flex items-center justify-center w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300 shadow-lg"
+        className="relative z-50 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-black/45 backdrop-blur-md transition-all duration-300 shadow-lg hover:bg-white/10"
         aria-label="Language Switcher"
       >
         <Globe
-          className={`w-5 h-5 text-[#605f5f] transition-all duration-500 ${
+          className={`h-5 w-5 text-zinc-200 transition-all duration-500 ${
             isOpen ? "rotate-180" : "rotate-0"
           }`}
         />
@@ -52,21 +52,21 @@ export default function LanguageSwitcher() {
           }
         `}
       >
-        <div className="flex items-center bg-white/95 backdrop-blur-sm rounded-l-2xl shadow-lg h-10 pl-8 pr-12 -mr-2">
+        <div className="flex h-10 items-center rounded-l-2xl border border-white/10 bg-zinc-950/95 pl-8 pr-12 shadow-lg backdrop-blur-md -mr-2">
           {[
             { code: "en", label: "EN" },
             { code: "pt", label: "PT" },
           ].map((language, index) => (
             <React.Fragment key={language.code}>
-              {index > 0 && <div className="w-px h-4 bg-gray-300 mx-3" />}
+              {index > 0 && <div className="mx-3 h-4 w-px bg-white/10" />}
               <button
                 onClick={() => changeLanguage(language.code)}
                 className={`
                   px-2 text-sm font-medium rounded-md
                   ${
                     i18n.language === language.code
-                      ? "text-primary"
-                      : "text-gray-600 hover:text-gray-900"
+                      ? "text-white"
+                      : "text-zinc-500 hover:text-zinc-200"
                   }
                   transition-colors duration-150
                 `}
